@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Neural Daily — AI News, Every Day</title>
+  <meta name="description" content="The Neural Daily: an AI-driven newspaper covering models, research, business, policy and robotics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span>📍 Global</span>
+        <span id="today"></span>
+        <a href="#" class="live">● Live updates</a>
+      </div>
+      <div class="topbar-right">
+        <a href="#">Today's Edition</a>
+        <a href="#">E-Paper</a>
+        <a href="#">Newsletter</a>
+        <a href="#">Archive</a>
+        <span class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="container masthead">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="14" r="3"/><circle cx="28" cy="14" r="3"/><circle cx="20" cy="27" r="3"/><path d="M12 14 L28 14 L20 27 Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </span>
+      <span>
+        <span class="logo-text">The Neural Daily</span>
+        <span class="logo-tag">AI news, written for humans · curated with AI</span>
+      </span>
+    </a>
+    <div class="masthead-ad">Advertisement · 728×90</div>
+  </header>
+
+  <!-- Main navigation -->
+  <nav class="mainnav">
+    <div class="container nav-inner">
+      <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      <ul class="nav-links">
+        <li><a href="#" class="active" aria-label="Home">⌂</a></li>
+        <li><a href="#top">Top Stories</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#business">Business</a></li>
+        <li><a href="#policy">Policy</a></li>
+        <li><a href="#robotics">Robotics</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#startups">Startups</a></li>
+        <li><a href="#ethics">Ethics</a></li>
+        <li><a href="#opinion">Opinion</a></li>
+        <li><a href="#">More ▾</a></li>
+      </ul>
+      <button class="nav-search" aria-label="Search">⌕</button>
+    </div>
+  </nav>
+
+  <!-- Breaking ticker -->
+  <div class="container ticker">
+    <span class="ticker-label">Breaking</span>
+    <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
+  </div>
+
+  <main class="container">
+
+    <!-- Lead area -->
+    <section class="lead-wrap" id="top">
+      <div class="lead-main">
+        <div class="lead-row">
+          <article class="lead-story" id="leadStory"></article>
+          <div class="lead-side" id="leadSide"></div>
+        </div>
+        <div class="grid-3" id="topGrid"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="ad-box ad-tall">
+          <small>Advertisement</small>
+          <strong>Your brand here</strong>
+          <span>300×250</span>
+        </div>
+        <div class="note-box">
+          <h4>How this paper works</h4>
+          <p>The Neural Daily uses AI to scan thousands of sources, cluster related stories and draft summaries. Every published article is reviewed by a human editor before it goes live.</p>
+          <span class="signature">— The Editors</span>
+        </div>
+        <div class="tabs-box">
+          <div class="tabs">
+            <button class="tab active" data-tab="latest">Latest</button>
+            <button class="tab" data-tab="popular">Most read</button>
+          </div>
+          <ol class="tab-list" id="tabList"></ol>
+          <a href="#" class="tabs-all">All news</a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="ad-strip">AD SPACE</div>
+
+    <!-- Models -->
+    <section class="with-sidebar" id="models">
+      <div>
+        <div class="section-head"><h2>Models</h2><a href="#">More »</a></div>
+        <div class="feature-split" id="modelsBlock"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="widget epaper">
+          <div class="widget-title">E-Paper</div>
+          <div class="epaper-page">
+            <div class="ep-mast">The Neural Daily</div>
+            <div class="ep-head">Machines that reason: inside this year's biggest leap</div>
+            <div class="ep-cols"><span></span><span></span><span></span></div>
+            <div class="ep-img"></div>
+            <div class="ep-cols"><span></span><span></span></div>
+          </div>
+          <a href="#" class="btn">Read today's edition</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Research -->
+    <section class="with-sidebar" id="research">
+      <div>
+        <div class="section-head"><h2>Research</h2><a href="#">More »</a></div>
+        <div class="grid-3" id="researchGrid"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="widget">
+          <div class="widget-title">Model Leaderboard <span>»</span></div>
+          <table class="leaderboard" id="leaderboard"></table>
+          <p class="fine">Composite score from public benchmarks. Sample data.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Business -->
+    <section class="with-sidebar" id="business">
+      <div>
+        <div class="section-head"><h2>Business &amp; Funding</h2><a href="#">More »</a></div>
+        <div class="politics" id="businessBlock"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="widget">
+          <div class="widget-title">AI Around the World</div>
+          <div class="world" id="world"></div>
+          <div class="region-filter">
+            <select><option>Region</option><option>Asia</option><option>Europe</option><option>Americas</option><option>Africa</option></select>
+            <select><option>Topic</option><option>Policy</option><option>Startups</option><option>Research</option></select>
+            <button class="btn">Search</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Policy -->
+    <section class="with-sidebar" id="policy">
+      <div>
+        <div class="section-head"><h2>Policy &amp; Regulation</h2><a href="#">More »</a></div>
+        <div class="grid-3" id="policyGrid"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="widget subscribe">
+          <h4>Get the Daily AI Brief</h4>
+          <p>Five stories that matter, in your inbox every morning. Three minutes to read.</p>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<p class=&quot;thanks&quot;>Thanks! Check your inbox to confirm.</p>'">
+            <input type="email" required placeholder="you@example.com" />
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="ad-box">
+          <small>Advertisement</small>
+          <strong>Advertise with us</strong>
+          <span>ads@neuraldaily.example</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Robotics -->
+    <section class="with-sidebar" id="robotics">
+      <div>
+        <div class="section-head"><h2>Robotics &amp; Hardware</h2><a href="#">More »</a></div>
+        <div class="two-big" id="roboticsBig"></div>
+        <div class="grid-4" id="roboticsSmall"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="widget pulse">
+          <div class="widget-title">AI Market Pulse</div>
+          <ul id="pulse"></ul>
+          <p class="fine">Illustrative index values. Not financial advice.</p>
+        </div>
+        <div class="widget archive">
+          <div class="widget-title">Archive</div>
+          <div class="cal" id="calendar"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools">
+      <div class="section-head"><h2>Tools &amp; Products</h2><a href="#">More »</a></div>
+      <div class="grid-4" id="toolsGrid"></div>
+    </section>
+
+    <!-- Three mini columns -->
+    <section class="mini-cols">
+      <div id="startups"></div>
+      <div id="ethics"></div>
+      <div id="opinion"></div>
+    </section>
+
+    <!-- Photo / Video band -->
+    <section class="media-band">
+      <div class="media-tabs"><span class="pill">📷 Photos</span><span class="pill">🎬 Video</span></div>
+      <div class="media-grid">
+        <div class="media-feature thumb" data-v="5">
+          <div class="media-caption">In pictures: a week at the world's largest robotics expo</div>
+          <button class="media-arrow left" aria-label="Previous">‹</button>
+          <button class="media-arrow right" aria-label="Next">›</button>
+        </div>
+        <div class="media-list" id="videoList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <span class="logo-text small">The Neural Daily</span>
+      <span class="footer-links"><a href="#">About</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">AI Use Policy</a></span>
+    </div>
+    <div class="footer-cats">
+      <div class="container cats-grid">
+        <a href="#">Models</a><a href="#">Research</a><a href="#">Business</a><a href="#">Policy</a><a href="#">Robotics</a><a href="#">Tools</a>
+        <a href="#">Startups</a><a href="#">Ethics</a><a href="#">Opinion</a><a href="#">Health AI</a><a href="#">Education</a><a href="#">Climate AI</a>
+      </div>
+    </div>
+    <div class="footer-info">
+      <div class="container info-grid">
+        <div>
+          <p>© <span id="year"></span> The Neural Daily. All rights reserved.</p>
+          <p>Editor: Your Name · Newsroom: your address here</p>
+          <p>Contact: hello@neuraldaily.example · Advertising: ads@neuraldaily.example</p>
+        </div>
+        <ul>
+          <li><a href="#">Today's edition</a></li>
+          <li><a href="#">E-Paper</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Archive</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">AI-assisted reporting. Every story is reviewed by a human editor before publication.</div>
+  </footer>
+
+  <script src="news.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
