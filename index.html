@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Neural Daily — AI News, Every Day</title>
-  <meta name="description" content="The Neural Daily: an AI-driven newspaper covering models, research, business, policy and robotics." />
+  <title>এআই বার্তা — প্রতিদিনের এআই সংবাদ</title>
+  <meta name="description" content="এআই বার্তা: মডেল, গবেষণা, ব্যবসা, নীতি ও রোবোটিক্সের খবর — বাংলা ও ইংরেজিতে।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,15 +16,16 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-left">
-        <span>📍 Global</span>
+        <span>📍 <span data-i18n="loc"></span></span>
         <span id="today"></span>
-        <a href="#" class="live">● Live updates</a>
+        <a href="#" class="live">● <span data-i18n="live"></span></a>
       </div>
       <div class="topbar-right">
-        <a href="#">Today's Edition</a>
-        <a href="#">E-Paper</a>
-        <a href="#">Newsletter</a>
-        <a href="#">Archive</a>
+        <a href="#" data-i18n="todayEd"></a>
+        <a href="#" data-i18n="epaper"></a>
+        <a href="#" data-i18n="newsletter"></a>
+        <a href="#" data-i18n="archive"></a>
+        <button class="lang-toggle" id="langToggle" type="button"></button>
         <span class="socials">
           <a href="#" aria-label="Facebook">f</a>
           <a href="#" aria-label="YouTube">▶</a>
@@ -42,11 +43,11 @@
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="14" r="3"/><circle cx="28" cy="14" r="3"/><circle cx="20" cy="27" r="3"/><path d="M12 14 L28 14 L20 27 Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
       </span>
       <span>
-        <span class="logo-text">The Neural Daily</span>
-        <span class="logo-tag">AI news, written for humans · curated with AI</span>
+        <span class="logo-text" data-i18n="siteName"></span>
+        <span class="logo-tag" data-i18n="tagline"></span>
       </span>
     </a>
-    <div class="masthead-ad">Advertisement · 728×90</div>
+    <div class="masthead-ad" data-i18n="mastAd"></div>
   </header>
 
   <!-- Main navigation -->
@@ -55,17 +56,17 @@
       <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
       <ul class="nav-links">
         <li><a href="#" class="active" aria-label="Home">⌂</a></li>
-        <li><a href="#top">Top Stories</a></li>
-        <li><a href="#models">Models</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#business">Business</a></li>
-        <li><a href="#policy">Policy</a></li>
-        <li><a href="#robotics">Robotics</a></li>
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#startups">Startups</a></li>
-        <li><a href="#ethics">Ethics</a></li>
-        <li><a href="#opinion">Opinion</a></li>
-        <li><a href="#">More ▾</a></li>
+        <li><a href="#top" data-i18n="navTop"></a></li>
+        <li><a href="#models" data-i18n="navModels"></a></li>
+        <li><a href="#research" data-i18n="navResearch"></a></li>
+        <li><a href="#business" data-i18n="navBusiness"></a></li>
+        <li><a href="#policy" data-i18n="navPolicy"></a></li>
+        <li><a href="#robotics" data-i18n="navRobotics"></a></li>
+        <li><a href="#tools" data-i18n="navTools"></a></li>
+        <li><a href="#startups" data-i18n="navStartups"></a></li>
+        <li><a href="#ethics" data-i18n="navEthics"></a></li>
+        <li><a href="#opinion" data-i18n="navOpinion"></a></li>
+        <li><a href="#" data-i18n="navMore"></a></li>
       </ul>
       <button class="nav-search" aria-label="Search">⌕</button>
     </div>
@@ -73,7 +74,7 @@
 
   <!-- Breaking ticker -->
   <div class="container ticker">
-    <span class="ticker-label">Breaking</span>
+    <span class="ticker-label" data-i18n="breaking"></span>
     <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
   </div>
 
@@ -91,45 +92,45 @@
 
       <aside class="sidebar">
         <div class="ad-box ad-tall">
-          <small>Advertisement</small>
-          <strong>Your brand here</strong>
-          <span>300×250</span>
+          <small data-i18n="ad"></small>
+          <strong data-i18n="adBrand"></strong>
+          <span data-i18n="ad300"></span>
         </div>
         <div class="note-box">
-          <h4>How this paper works</h4>
-          <p>The Neural Daily uses AI to scan thousands of sources, cluster related stories and draft summaries. Every published article is reviewed by a human editor before it goes live.</p>
-          <span class="signature">— The Editors</span>
+          <h4 data-i18n="noteTitle"></h4>
+          <p data-i18n="noteBody"></p>
+          <span class="signature" data-i18n="noteSign"></span>
         </div>
         <div class="tabs-box">
           <div class="tabs">
-            <button class="tab active" data-tab="latest">Latest</button>
-            <button class="tab" data-tab="popular">Most read</button>
+            <button class="tab active" data-tab="latest" data-i18n="tabLatest"></button>
+            <button class="tab" data-tab="popular" data-i18n="tabPopular"></button>
           </div>
           <ol class="tab-list" id="tabList"></ol>
-          <a href="#" class="tabs-all">All news</a>
+          <a href="#" class="tabs-all" data-i18n="allNews"></a>
         </div>
       </aside>
     </section>
 
-    <div class="ad-strip">AD SPACE</div>
+    <div class="ad-strip" data-i18n="adSpace"></div>
 
     <!-- Models -->
     <section class="with-sidebar" id="models">
       <div>
-        <div class="section-head"><h2>Models</h2><a href="#">More »</a></div>
+        <div class="section-head"><h2 data-i18n="secModels"></h2><a href="#" data-i18n="more"></a></div>
         <div class="feature-split" id="modelsBlock"></div>
       </div>
       <aside class="sidebar">
         <div class="widget epaper">
-          <div class="widget-title">E-Paper</div>
+          <div class="widget-title" data-i18n="epaper"></div>
           <div class="epaper-page">
-            <div class="ep-mast">The Neural Daily</div>
-            <div class="ep-head">Machines that reason: inside this year's biggest leap</div>
+            <div class="ep-mast" data-i18n="siteName"></div>
+            <div class="ep-head" data-i18n="epHead"></div>
             <div class="ep-cols"><span></span><span></span><span></span></div>
             <div class="ep-img"></div>
             <div class="ep-cols"><span></span><span></span></div>
           </div>
-          <a href="#" class="btn">Read today's edition</a>
+          <a href="#" class="btn" data-i18n="readEdition"></a>
         </div>
       </aside>
     </section>
@@ -137,14 +138,14 @@
     <!-- Research -->
     <section class="with-sidebar" id="research">
       <div>
-        <div class="section-head"><h2>Research</h2><a href="#">More »</a></div>
+        <div class="section-head"><h2 data-i18n="secResearch"></h2><a href="#" data-i18n="more"></a></div>
         <div class="grid-3" id="researchGrid"></div>
       </div>
       <aside class="sidebar">
         <div class="widget">
-          <div class="widget-title">Model Leaderboard <span>»</span></div>
+          <div class="widget-title"><span data-i18n="leaderboard"></span> <span>»</span></div>
           <table class="leaderboard" id="leaderboard"></table>
-          <p class="fine">Composite score from public benchmarks. Sample data.</p>
+          <p class="fine" data-i18n="leaderFine"></p>
         </div>
       </aside>
     </section>
@@ -152,17 +153,21 @@
     <!-- Business -->
     <section class="with-sidebar" id="business">
       <div>
-        <div class="section-head"><h2>Business &amp; Funding</h2><a href="#">More »</a></div>
+        <div class="section-head"><h2 data-i18n="secBusiness"></h2><a href="#" data-i18n="more"></a></div>
         <div class="politics" id="businessBlock"></div>
       </div>
       <aside class="sidebar">
         <div class="widget">
-          <div class="widget-title">AI Around the World</div>
+          <div class="widget-title" data-i18n="world"></div>
           <div class="world" id="world"></div>
           <div class="region-filter">
-            <select><option>Region</option><option>Asia</option><option>Europe</option><option>Americas</option><option>Africa</option></select>
-            <select><option>Topic</option><option>Policy</option><option>Startups</option><option>Research</option></select>
-            <button class="btn">Search</button>
+            <select>
+              <option data-i18n="optRegion"></option><option data-i18n="optAsia"></option><option data-i18n="optEurope"></option><option data-i18n="optAmericas"></option><option data-i18n="optAfrica"></option>
+            </select>
+            <select>
+              <option data-i18n="optTopic"></option><option data-i18n="navPolicy"></option><option data-i18n="navStartups"></option><option data-i18n="navResearch"></option>
+            </select>
+            <button class="btn" data-i18n="search"></button>
           </div>
         </div>
       </aside>
@@ -171,22 +176,22 @@
     <!-- Policy -->
     <section class="with-sidebar" id="policy">
       <div>
-        <div class="section-head"><h2>Policy &amp; Regulation</h2><a href="#">More »</a></div>
+        <div class="section-head"><h2 data-i18n="secPolicy"></h2><a href="#" data-i18n="more"></a></div>
         <div class="grid-3" id="policyGrid"></div>
       </div>
       <aside class="sidebar">
         <div class="widget subscribe">
-          <h4>Get the Daily AI Brief</h4>
-          <p>Five stories that matter, in your inbox every morning. Three minutes to read.</p>
-          <form onsubmit="event.preventDefault(); this.innerHTML='<p class=&quot;thanks&quot;>Thanks! Check your inbox to confirm.</p>'">
-            <input type="email" required placeholder="you@example.com" />
-            <button class="btn">Subscribe</button>
+          <h4 data-i18n="subTitle"></h4>
+          <p data-i18n="subBody"></p>
+          <form id="subForm">
+            <input type="email" required data-i18n-ph="subPh" />
+            <button class="btn" data-i18n="subBtn"></button>
           </form>
         </div>
         <div class="ad-box">
-          <small>Advertisement</small>
-          <strong>Advertise with us</strong>
-          <span>ads@neuraldaily.example</span>
+          <small data-i18n="ad"></small>
+          <strong data-i18n="advertise"></strong>
+          <span>ads@aibarta.example</span>
         </div>
       </aside>
     </section>
@@ -194,18 +199,18 @@
     <!-- Robotics -->
     <section class="with-sidebar" id="robotics">
       <div>
-        <div class="section-head"><h2>Robotics &amp; Hardware</h2><a href="#">More »</a></div>
+        <div class="section-head"><h2 data-i18n="secRobotics"></h2><a href="#" data-i18n="more"></a></div>
         <div class="two-big" id="roboticsBig"></div>
         <div class="grid-4" id="roboticsSmall"></div>
       </div>
       <aside class="sidebar">
         <div class="widget pulse">
-          <div class="widget-title">AI Market Pulse</div>
+          <div class="widget-title" data-i18n="pulse"></div>
           <ul id="pulse"></ul>
-          <p class="fine">Illustrative index values. Not financial advice.</p>
+          <p class="fine" data-i18n="pulseFine"></p>
         </div>
         <div class="widget archive">
-          <div class="widget-title">Archive</div>
+          <div class="widget-title" data-i18n="archive"></div>
           <div class="cal" id="calendar"></div>
         </div>
       </aside>
@@ -213,7 +218,7 @@
 
     <!-- Tools -->
     <section id="tools">
-      <div class="section-head"><h2>Tools &amp; Products</h2><a href="#">More »</a></div>
+      <div class="section-head"><h2 data-i18n="secTools"></h2><a href="#" data-i18n="more"></a></div>
       <div class="grid-4" id="toolsGrid"></div>
     </section>
 
@@ -226,10 +231,10 @@
 
     <!-- Photo / Video band -->
     <section class="media-band">
-      <div class="media-tabs"><span class="pill">📷 Photos</span><span class="pill">🎬 Video</span></div>
+      <div class="media-tabs"><span class="pill">📷 <span data-i18n="photos"></span></span><span class="pill">🎬 <span data-i18n="video"></span></span></div>
       <div class="media-grid">
         <div class="media-feature thumb" data-v="5">
-          <div class="media-caption">In pictures: a week at the world's largest robotics expo</div>
+          <div class="media-caption" data-i18n="mediaCaption"></div>
           <button class="media-arrow left" aria-label="Previous">‹</button>
           <button class="media-arrow right" aria-label="Next">›</button>
         </div>
@@ -241,31 +246,31 @@
 
   <footer class="footer">
     <div class="container footer-top">
-      <span class="logo-text small">The Neural Daily</span>
-      <span class="footer-links"><a href="#">About</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">AI Use Policy</a></span>
+      <span class="logo-text small" data-i18n="siteName"></span>
+      <span class="footer-links"><a href="#" data-i18n="about"></a> | <a href="#" data-i18n="privacy"></a> | <a href="#" data-i18n="terms"></a> | <a href="#" data-i18n="aiPolicy"></a></span>
     </div>
     <div class="footer-cats">
       <div class="container cats-grid">
-        <a href="#">Models</a><a href="#">Research</a><a href="#">Business</a><a href="#">Policy</a><a href="#">Robotics</a><a href="#">Tools</a>
-        <a href="#">Startups</a><a href="#">Ethics</a><a href="#">Opinion</a><a href="#">Health AI</a><a href="#">Education</a><a href="#">Climate AI</a>
+        <a href="#" data-i18n="navModels"></a><a href="#" data-i18n="navResearch"></a><a href="#" data-i18n="navBusiness"></a><a href="#" data-i18n="navPolicy"></a><a href="#" data-i18n="navRobotics"></a><a href="#" data-i18n="navTools"></a>
+        <a href="#" data-i18n="navStartups"></a><a href="#" data-i18n="navEthics"></a><a href="#" data-i18n="navOpinion"></a><a href="#" data-i18n="catHealth"></a><a href="#" data-i18n="catEdu"></a><a href="#" data-i18n="catClimate"></a>
       </div>
     </div>
     <div class="footer-info">
       <div class="container info-grid">
         <div>
-          <p>© <span id="year"></span> The Neural Daily. All rights reserved.</p>
-          <p>Editor: Your Name · Newsroom: your address here</p>
-          <p>Contact: hello@neuraldaily.example · Advertising: ads@neuraldaily.example</p>
+          <p>© <span id="year"></span> <span data-i18n="siteName"></span>. <span data-i18n="rights"></span></p>
+          <p data-i18n="editorLine"></p>
+          <p data-i18n="contactLine"></p>
         </div>
         <ul>
-          <li><a href="#">Today's edition</a></li>
-          <li><a href="#">E-Paper</a></li>
-          <li><a href="#">Newsletter</a></li>
-          <li><a href="#">Archive</a></li>
+          <li><a href="#" data-i18n="todayEd"></a></li>
+          <li><a href="#" data-i18n="epaper"></a></li>
+          <li><a href="#" data-i18n="newsletter"></a></li>
+          <li><a href="#" data-i18n="archive"></a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">AI-assisted reporting. Every story is reviewed by a human editor before publication.</div>
+    <div class="footer-bottom" data-i18n="footerNote"></div>
   </footer>
 
   <script src="news.js"></script>
